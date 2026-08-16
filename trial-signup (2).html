@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim Your $50 Trial — Calros Boxing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oxblood:#5C1A22;
+    --oxblood-dark:#3A0F16;
+    --oxblood-bright:#8A2531;
+    --cream:#F4ECDD;
+    --cream-soft:#EAE0CB;
+    --gold:#C6A15B;
+    --gold-light:#E7CD8E;
+    --ink:#211712;
+    --ink-soft:#5A4B41;
+    --line: rgba(33,23,18,0.14);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  html,body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  #app{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 0 40px;
+  }
+
+  /* ---------- Corner pad card ---------- */
+  .card{
+    position:relative;
+    background:var(--cream);
+    border:1px solid var(--line);
+    padding:36px 28px;
+    width:100%;
+    max-width:520px;
+  }
+  .card::before,.card::after{
+    content:"";
+    position:absolute;
+    width:18px;height:18px;
+    border:3px solid var(--gold);
+  }
+  .card::before{top:-3px;left:-3px;border-right:none;border-bottom:none;}
+  .card::after{bottom:-3px;right:-3px;border-left:none;border-top:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    width:100%;
+    background:
+      radial-gradient(120% 140% at 50% -10%, rgba(198,161,91,0.18), transparent 55%),
+      linear-gradient(180deg, var(--oxblood-dark), var(--oxblood) 70%);
+    color:var(--cream);
+    padding:56px 20px 64px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(45deg, rgba(244,236,221,0.035) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    letter-spacing:0.28em;
+    font-size:12px;
+    color:var(--gold-light);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(38px,10vw,56px);
+    line-height:0.95;
+    margin:0 0 14px;
+    position:relative;
+  }
+  .hero h1 span{color:var(--gold-light);}
+  .hero p.sub{
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    color:rgba(244,236,221,0.82);
+    max-width:380px;
+    margin:0 auto 26px;
+    position:relative;
+  }
+  .spots-row{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(244,236,221,0.08);
+    border:1px solid rgba(231,205,142,0.35);
+    padding:8px 16px;
+    margin-bottom:28px;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    position:relative;
+  }
+  .spots-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .cta-btn{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    letter-spacing:0.03em;
+    font-size:19px;
+    text-transform:uppercase;
+    background:var(--gold-light);
+    color:var(--oxblood-dark);
+    border:none;
+    padding:16px 40px;
+    cursor:pointer;
+    position:relative;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .cta-btn:hover{background:#F0DDA6; transform:translateY(-2px);}
+  .cta-btn:active{transform:translateY(0);}
+  .hero-foot{
+    margin-top:22px;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:rgba(244,236,221,0.55);
+    position:relative;
+  }
+
+  /* ---------- ROUND TRACKER ---------- */
+  .tracker{
+    width:100%;
+    max-width:520px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:26px 20px 6px;
+    gap:6px;
+  }
+  .round-node{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .round-bell{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    color:var(--ink-soft);
+    background:var(--cream);
+    transition:all 0.25s ease;
+  }
+  .round-node.active .round-bell{
+    border-color:var(--oxblood);
+    background:var(--oxblood);
+    color:var(--cream);
+  }
+  .round-node.done .round-bell{
+    border-color:var(--gold);
+    background:var(--gold);
+    color:var(--oxblood-dark);
+  }
+  .round-label{
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+  .round-node.active .round-label{color:var(--oxblood); font-weight:700;}
+  .round-connector{
+    flex:0.6;
+    height:2px;
+    background:var(--line);
+    margin-bottom:22px;
+  }
+
+  /* ---------- FORM AREA ---------- */
+  .stage{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    padding:14px 20px 0;
+  }
+  .step-title{
+    font-size:26px;
+    color:var(--oxblood);
+    margin:0 0 4px;
+  }
+  .step-desc{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+    line-height:1.5;
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .field .hint{
+    font-weight:400;
+    text-transform:none;
+    letter-spacing:0;
+    color:var(--ink-soft);
+    opacity:0.75;
+    font-size:11px;
+    display:block;
+    margin-top:4px;
+  }
+  input[type=text], input[type=tel], input[type=email], input[type=number], textarea{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 14px;
+    outline:none;
+    transition:border-color 0.15s ease;
+  }
+  input:focus, textarea:focus{border-color:var(--oxblood);}
+  textarea{resize:vertical; min-height:70px;}
+
+  .option-grid{display:flex; flex-direction:column; gap:10px;}
+  .option{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:13px 16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .option:hover{border-color:var(--gold);}
+  .option.selected{
+    border-color:var(--oxblood);
+    background:rgba(92,26,34,0.05);
+  }
+  .option .radio{
+    width:16px;height:16px;
+    border-radius:50%;
+    border:2px solid var(--ink-soft);
+    flex:none;
+    position:relative;
+  }
+  .option.selected .radio{border-color:var(--oxblood);}
+  .option.selected .radio::after{
+    content:"";
+    position:absolute;
+    inset:2px;
+    border-radius:50%;
+    background:var(--oxblood);
+  }
+  .option-grid.grid2{flex-direction:row; flex-wrap:wrap;}
+  .option-grid.grid2 .option{flex:1 1 calc(50% - 5px);}
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+    gap:12px;
+  }
+  .btn-primary{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    letter-spacing:0.03em;
+    font-size:16px;
+    text-transform:uppercase;
+    background:var(--oxblood);
+    color:var(--cream);
+    border:none;
+    padding:14px 28px;
+    cursor:pointer;
+    flex:1;
+    transition:background 0.15s ease;
+  }
+  .btn-primary:hover{background:var(--oxblood-bright);}
+  .btn-primary:disabled{background:var(--line); color:var(--ink-soft); cursor:not-allowed;}
+  .btn-secondary{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    cursor:pointer;
+    padding:14px 6px;
+  }
+  .btn-secondary:hover{color:var(--oxblood);}
+
+  .error-msg{
+    font-size:12px;
+    color:var(--oxblood-bright);
+    margin:-12px 0 16px;
+    display:none;
+  }
+
+  /* ---------- SUMMARY (Round 3) ---------- */
+  .summary-list{
+    border:1px solid var(--line);
+    background:#fff;
+    margin-bottom:24px;
+  }
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    padding:11px 16px;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .summary-row:last-child{border-bottom:none;}
+  .summary-row .k{color:var(--ink-soft); flex:0 0 42%;}
+  .summary-row .v{font-weight:600; text-align:right; flex:1;}
+
+  .price-strip{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--oxblood);
+    color:var(--cream);
+    padding:14px 18px;
+    margin-bottom:22px;
+  }
+  .price-strip .label{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85;}
+  .price-strip .amount{font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:26px;}
+
+  /* ---------- CONFIRMATION ---------- */
+  .confirm-wrap{text-align:center; padding-top:8px;}
+  .confirm-badge{
+    width:64px;height:64px;
+    border-radius:50%;
+    background:var(--oxblood);
+    color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    font-size:28px;
+  }
+  .wa-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    letter-spacing:0.03em;
+    font-size:17px;
+    text-transform:uppercase;
+    background:#25D366;
+    color:#0b3d1f;
+    border:none;
+    padding:15px 20px;
+    cursor:pointer;
+    text-decoration:none;
+    margin-bottom:14px;
+  }
+  .wa-btn:hover{filter:brightness(0.96);}
+  .ig-link{
+    font-size:13px;
+    color:var(--ink-soft);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .ig-link:hover{color:var(--oxblood);}
+
+  @media(min-width:600px){
+    .card{padding:44px 44px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   CONFIG — edit these before publishing
+   ========================================================= */
+const CONFIG = {
+  coachWhatsApp: "6588905502",
+  instagram: "https://instagram.com/calrosong",
+  trialPrice: "$50",
+  spotsLeft: 4,
+  spotsTotal: 10,
+  paynowNumber: "88905502"
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let stage = "hero"; // hero -> round1 -> round2 -> round3 -> confirm
+let answers = {
+  name:"", phone:"", email:"", age:"",
+  experience:"", injuries:"", format:"",
+  goal:"", activity:"", frequency:"", timing:"",
+  payment:""
+};
+
+const experienceOptions = [
+  "New to boxing",
+  "Some experience",
+  "Competitive experience"
+];
+const formatOptions = [
+  "1-on-1 private",
+  "2-on-1 with a partner",
+  "Kids session",
+  "Small group"
+];
+const goalOptions = [
+  "Lose weight & get lean",
+  "Build strength & conditioning",
+  "Learn technique & skill",
+  "Train for competition",
+  "Stress relief & confidence"
+];
+const activityOptions = [
+  "Just starting out",
+  "Moderately active",
+  "Very active"
+];
+const frequencyOptions = [
+  "1x a week",
+  "2x a week",
+  "3x or more a week"
+];
+const timingOptions = [
+  "Weekday mornings",
+  "Weekday evenings",
+  "Weekends",
+  "Flexible"
+];
+const paymentOptions = [
+  "PayNow",
+  "Card / payment link",
+  "Pay at first session"
+];
+
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = "";
+  if(stage==="hero") app.appendChild(renderHero());
+  else if(stage==="round1") app.appendChild(renderFlow(renderRound1()));
+  else if(stage==="round2") app.appendChild(renderFlow(renderRound2()));
+  else if(stage==="round3") app.appendChild(renderFlow(renderRound3()));
+  else if(stage==="confirm") app.appendChild(renderConfirm());
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- HERO ---------- */
+function renderHero(){
+  const wrap = document.createElement('div');
+  wrap.style.width = "100%";
+  wrap.innerHTML = `
+    <div class="hero">
+      <div class="eyebrow">Calros Boxing &middot; Trial Offer</div>
+      <h1 class="display">Boxing<br>For All.<br><span>${CONFIG.trialPrice} Trial.</span></h1>
+      <p class="sub">Answer a few quick questions so your first session is built around you &mdash; then lock in your spot.</p>
+      <div class="spots-row"><span class="spots-dot"></span>${CONFIG.spotsLeft} of ${CONFIG.spotsTotal} trial spots left</div>
+      <br>
+      <button class="cta-btn" id="startBtn">Start My Application</button>
+      <div class="hero-foot">Takes under 2 minutes</div>
+    </div>
+  `;
+  wrap.querySelector('#startBtn').onclick = ()=>{ stage="round1"; render(); };
+  return wrap;
+}
+
+/* ---------- SHARED FLOW SHELL ---------- */
+function renderFlow(innerCardNode){
+  const wrap = document.createElement('div');
+  wrap.style.width="100%";
+  wrap.style.display="flex";
+  wrap.style.flexDirection="column";
+  wrap.style.alignItems="center";
+
+  const rounds = [
+    {key:"round1", n:"1", label:"Screening"},
+    {key:"round2", n:"2", label:"Goal Setting"},
+    {key:"round3", n:"3", label:"Lock It In"}
+  ];
+  const idx = rounds.findIndex(r=>r.key===stage);
+
+  const tracker = document.createElement('div');
+  tracker.className="tracker";
+  rounds.forEach((r,i)=>{
+    if(i>0){
+      const c = document.createElement('div');
+      c.className="round-connector";
+      tracker.appendChild(c);
+    }
+    const node = document.createElement('div');
+    node.className="round-node" + (i===idx?" active":"") + (i<idx?" done":"");
+    node.innerHTML = `<div class="round-bell">${i<idx?"&#10003;":r.n}</div><div class="round-label">${r.label}</div>`;
+    tracker.appendChild(node);
+  });
+
+  const stageDiv = document.createElement('div');
+  stageDiv.className="stage";
+  stageDiv.appendChild(innerCardNode);
+
+  wrap.appendChild(tracker);
+  wrap.appendChild(stageDiv);
+  return wrap;
+}
+
+/* ---------- helpers ---------- */
+function textField(labelText, key, opts={}){
+  const f = document.createElement('div');
+  f.className="field";
+  const type = opts.type || "text";
+  f.innerHTML = `
+    <label>${labelText}${opts.hint?`<span class="hint">${opts.hint}</span>`:""}</label>
+    ${opts.textarea ? `<textarea id="f_${key}" placeholder="${opts.placeholder||''}">${answers[key]||''}</textarea>`
+      : `<input type="${type}" id="f_${key}" placeholder="${opts.placeholder||''}" value="${answers[key]||''}">`}
+  `;
+  const el = f.querySelector(`#f_${key}`);
+  el.addEventListener('input', ()=>{ answers[key]=el.value; });
+  return f;
+}
+
+function optionField(labelText, key, options, opts={}){
+  const f = document.createElement('div');
+  f.className="field";
+  const lab = document.createElement('label');
+  lab.textContent = labelText;
+  f.appendChild(lab);
+  const grid = document.createElement('div');
+  grid.className = "option-grid" + (opts.twoCol ? " grid2":"");
+  options.forEach(opt=>{
+    const o = document.createElement('div');
+    o.className = "option" + (answers[key]===opt ? " selected":"");
+    o.innerHTML = `<span class="radio"></span><span>${opt}</span>`;
+    o.onclick = ()=>{
+      answers[key]=opt;
+      grid.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+      o.classList.add('selected');
+      updateNextButton();
+    };
+    grid.appendChild(o);
+  });
+  f.appendChild(grid);
+  return f;
+}
+
+let requiredKeysForStage = [];
+function updateNextButton(){
+  const btn = document.getElementById('nextBtn');
+  if(!btn) return;
+  const ok = requiredKeysForStage.every(k=> answers[k] && answers[k].trim().length>0);
+  btn.disabled = !ok;
+}
+
+/* ---------- ROUND 1: Client Screening ---------- */
+function renderRound1(){
+  const card = document.createElement('div');
+  card.className="card";
+  card.innerHTML = `
+    <h2 class="step-title display">Client Screening</h2>
+    <p class="step-desc">So Calros can plan a safe, effective first session for you.</p>
+  `;
+  card.appendChild(textField("Full name", "name", {placeholder:"Your name"}));
+  card.appendChild(textField("Phone number", "phone", {type:"tel", placeholder:"9XXX XXXX", hint:"Used to confirm your trial slot via WhatsApp"}));
+  card.appendChild(textField("Email", "email", {type:"email", placeholder:"you@email.com (optional)"}));
+  card.appendChild(textField("Age", "age", {type:"number", placeholder:"e.g. 28"}));
+  card.appendChild(optionField("Boxing experience", "experience", experienceOptions));
+  card.appendChild(optionField("Preferred training format", "format", formatOptions, {twoCol:true}));
+  card.appendChild(textField("Any injuries or medical conditions?", "injuries", {textarea:true, placeholder:"e.g. none, or previous shoulder injury", hint:"Optional, but helps us train around it"}));
+
+  const nav = document.createElement('div');
+  nav.className="nav-row";
+  nav.innerHTML = `<button class="btn-secondary" id="backBtn">&larr; Back</button><button class="btn-primary" id="nextBtn">Continue &rarr;</button>`;
+  card.appendChild(nav);
+
+  requiredKeysForStage = ["name","phone","age","experience","format"];
+  setTimeout(()=>{
+    document.getElementById('backBtn').onclick=()=>{stage="hero"; render();};
+    document.getElementById('nextBtn').onclick=()=>{ if(requiredKeysForStage.every(k=>answers[k]&&answers[k].trim())){stage="round2"; render();} };
+    updateNextButton();
+  });
+  return card;
+}
+
+/* ---------- ROUND 2: Goal Setting ---------- */
+function renderRound2(){
+  const card = document.createElement('div');
+  card.className="card";
+  card.innerHTML = `
+    <h2 class="step-title display">Goal Setting</h2>
+    <p class="step-desc">Tell us what you're training for so the trial reflects it.</p>
+  `;
+  card.appendChild(optionField("What's your main goal?", "goal", goalOptions));
+  card.appendChild(optionField("Current activity level", "activity", activityOptions));
+  card.appendChild(optionField("Sessions per week you're aiming for", "frequency", frequencyOptions, {twoCol:true}));
+  card.appendChild(optionField("Best time for training", "timing", timingOptions, {twoCol:true}));
+
+  const nav = document.createElement('div');
+  nav.className="nav-row";
+  nav.innerHTML = `<button class="btn-secondary" id="backBtn">&larr; Back</button><button class="btn-primary" id="nextBtn">Continue &rarr;</button>`;
+  card.appendChild(nav);
+
+  requiredKeysForStage = ["goal","activity","frequency","timing"];
+  setTimeout(()=>{
+    document.getElementById('backBtn').onclick=()=>{stage="round1"; render();};
+    document.getElementById('nextBtn').onclick=()=>{ if(requiredKeysForStage.every(k=>answers[k]&&answers[k].trim())){stage="round3"; render();} };
+    updateNextButton();
+  });
+  return card;
+}
+
+/* ---------- ROUND 3: Lock It In (summary + payment) ---------- */
+function renderRound3(){
+  const card = document.createElement('div');
+  card.className="card";
+  card.innerHTML = `
+    <h2 class="step-title display">Lock It In</h2>
+    <p class="step-desc">Review your details, choose how you'll pay, and send it over.</p>
+  `;
+
+  const priceStrip = document.createElement('div');
+  priceStrip.className="price-strip";
+  priceStrip.innerHTML = `<span class="label">Trial session</span><span class="amount">${CONFIG.trialPrice}</span>`;
+  card.appendChild(priceStrip);
+
+  const summary = document.createElement('div');
+  summary.className="summary-list";
+  const rows = [
+    ["Name", answers.name],
+    ["Phone", answers.phone],
+    ["Experience", answers.experience],
+    ["Format", answers.format],
+    ["Goal", answers.goal],
+    ["Frequency", answers.frequency],
+    ["Best time", answers.timing]
+  ];
+  rows.forEach(([k,v])=>{
+    const r = document.createElement('div');
+    r.className="summary-row";
+    r.innerHTML = `<span class="k">${k}</span><span class="v">${v||"&mdash;"}</span>`;
+    summary.appendChild(r);
+  });
+  card.appendChild(summary);
+
+  card.appendChild(optionField("How would you like to pay?", "payment", paymentOptions));
+
+  const nav = document.createElement('div');
+  nav.className="nav-row";
+  nav.innerHTML = `<button class="btn-secondary" id="backBtn">&larr; Back</button><button class="btn-primary" id="nextBtn">Send My Application</button>`;
+  card.appendChild(nav);
+
+  requiredKeysForStage = ["payment"];
+  setTimeout(()=>{
+    document.getElementById('backBtn').onclick=()=>{stage="round2"; render();};
+    document.getElementById('nextBtn').onclick=()=>{ if(answers.payment){stage="confirm"; render();} };
+    updateNextButton();
+  });
+  return card;
+}
+
+/* ---------- CONFIRM ---------- */
+function buildWhatsAppMessage(){
+  const lines = [
+    `Hi Calros! I'd like to claim the ${CONFIG.trialPrice} trial.`,
+    ``,
+    `Name: ${answers.name}`,
+    `Phone: ${answers.phone}`,
+    `Age: ${answers.age}`,
+    `Experience: ${answers.experience}`,
+    `Format: ${answers.format}`,
+    `Injuries/conditions: ${answers.injuries || "None mentioned"}`,
+    `Goal: ${answers.goal}`,
+    `Activity level: ${answers.activity}`,
+    `Frequency: ${answers.frequency}`,
+    `Best time: ${answers.timing}`,
+    `Payment method: ${answers.payment}`
+  ];
+  return encodeURIComponent(lines.join("\n"));
+}
+
+function renderConfirm(){
+  const wrap = document.createElement('div');
+  wrap.style.width="100%";
+  wrap.style.display="flex";
+  wrap.style.justifyContent="center";
+  wrap.style.paddingTop="40px";
+
+  const card = document.createElement('div');
+  card.className="card confirm-wrap";
+  const waLink = `https://wa.me/${CONFIG.coachWhatsApp}?text=${buildWhatsAppMessage()}`;
+
+  let paymentNote = "";
+  if(answers.payment === "PayNow"){
+    paymentNote = `PayNow to <strong>${CONFIG.paynowNumber}</strong> and send the receipt on WhatsApp to confirm your slot.`;
+  } else if(answers.payment === "Card / payment link"){
+    paymentNote = `Calros will send you a secure payment link on WhatsApp to complete your ${CONFIG.trialPrice} trial payment.`;
+  } else {
+    paymentNote = `Bring ${CONFIG.trialPrice} cash or PayNow at your first session.`;
+  }
+
+  card.innerHTML = `
+    <div class="confirm-badge">&#10003;</div>
+    <h2 class="step-title display">You're in the queue, ${answers.name.split(' ')[0] || 'fighter'}</h2>
+    <p class="step-desc">One tap sends your details straight to Calros on WhatsApp to confirm your spot.</p>
+    <a class="wa-btn" href="${waLink}" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+    <p class="step-desc" style="margin-bottom:22px;">${paymentNote}</p>
+    <a class="ig-link" href="${CONFIG.instagram}" target="_blank" rel="noopener">Follow @calrosong on Instagram</a>
+  `;
+  wrap.appendChild(card);
+  return wrap;
+}
+
+render();
+</script>
+</body>
+</html>
