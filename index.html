@@ -6,25 +6,27 @@
 <title>Claim Your $50 Trial — Calros Boxing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="//www.instagram.com/embed.js"></script>
 <style>
   :root{
-    --oxblood:#5C1A22;
-    --oxblood-dark:#3A0F16;
-    --oxblood-bright:#8A2531;
-    --cream:#F4ECDD;
-    --cream-soft:#EAE0CB;
-    --gold:#C6A15B;
-    --gold-light:#E7CD8E;
-    --ink:#211712;
-    --ink-soft:#5A4B41;
-    --line: rgba(33,23,18,0.14);
+    --bg:#131211;
+    --bg-elevated:#1B1917;
+    --bg-input:#201E1B;
+    --red:#7C1F25;
+    --red-bright:#9C2A31;
+    --red-deep:#08070A;
+    --text:#EDE8DC;
+    --text-soft:#948C80;
+    --gold:#A88E63;
+    --gold-light:#C7B48A;
+    --line: rgba(237,232,220,0.10);
     --radius: 2px;
   }
   *{box-sizing:border-box;}
   body{margin:0;}
   html,body{
-    background:var(--cream);
-    color:var(--ink);
+    background:var(--bg);
+    color:var(--text);
     font-family:'Inter',sans-serif;
     -webkit-font-smoothing:antialiased;
   }
@@ -45,7 +47,7 @@
   /* ---------- Corner pad card ---------- */
   .card{
     position:relative;
-    background:var(--cream);
+    background:var(--bg-elevated);
     border:1px solid var(--line);
     padding:36px 28px;
     width:100%;
@@ -64,9 +66,9 @@
   .hero{
     width:100%;
     background:
-      radial-gradient(120% 140% at 50% -10%, rgba(198,161,91,0.18), transparent 55%),
-      linear-gradient(180deg, var(--oxblood-dark), var(--oxblood) 70%);
-    color:var(--cream);
+      radial-gradient(120% 140% at 50% -10%, rgba(168,142,99,0.10), transparent 55%),
+      linear-gradient(180deg, var(--red-deep), var(--bg) 65%);
+    color:var(--text);
     padding:56px 20px 64px;
     text-align:center;
     position:relative;
@@ -76,7 +78,7 @@
     content:"";
     position:absolute;
     inset:0;
-    background-image:repeating-linear-gradient(45deg, rgba(244,236,221,0.035) 0 2px, transparent 2px 14px);
+    background-image:repeating-linear-gradient(45deg, rgba(237,232,220,0.025) 0 2px, transparent 2px 14px);
     pointer-events:none;
   }
   .eyebrow{
@@ -95,12 +97,12 @@
     margin:0 0 14px;
     position:relative;
   }
-  .hero h1 span{color:var(--gold-light);}
+  .hero h1 span{color:var(--red-bright);}
   .hero p.sub{
     font-family:'Inter',sans-serif;
     font-size:15px;
     line-height:1.6;
-    color:rgba(244,236,221,0.82);
+    color:rgba(237,232,220,0.72);
     max-width:380px;
     margin:0 auto 26px;
     position:relative;
@@ -109,8 +111,8 @@
     display:inline-flex;
     align-items:center;
     gap:10px;
-    background:rgba(244,236,221,0.08);
-    border:1px solid rgba(231,205,142,0.35);
+    background:rgba(237,232,220,0.05);
+    border:1px solid rgba(168,142,99,0.3);
     padding:8px 16px;
     margin-bottom:28px;
     font-size:12px;
@@ -118,7 +120,7 @@
     text-transform:uppercase;
     position:relative;
   }
-  .spots-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulse 1.6s infinite;}
+  .spots-dot{width:7px;height:7px;border-radius:50%;background:var(--red-bright);animation:pulse 1.6s infinite;}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
   .cta-btn{
     font-family:'Big Shoulders Display',sans-serif;
@@ -127,22 +129,51 @@
     font-size:19px;
     text-transform:uppercase;
     background:var(--gold-light);
-    color:var(--oxblood-dark);
+    color:var(--red-deep);
     border:none;
     padding:16px 40px;
     cursor:pointer;
     position:relative;
     transition:transform 0.15s ease, background 0.15s ease;
   }
-  .cta-btn:hover{background:#F0DDA6; transform:translateY(-2px);}
+  .cta-btn:hover{background:#D8C7A0; transform:translateY(-2px);}
   .cta-btn:active{transform:translateY(0);}
   .hero-foot{
     margin-top:22px;
     font-size:11px;
     letter-spacing:0.12em;
     text-transform:uppercase;
-    color:rgba(244,236,221,0.55);
+    color:rgba(237,232,220,0.45);
     position:relative;
+  }
+  .reel-section{
+    width:100%;
+    background:var(--bg);
+    padding:40px 20px 44px;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  .reel-eyebrow{
+    font-size:14px;
+    letter-spacing:0.18em;
+    color:var(--gold-light);
+    margin-bottom:18px;
+  }
+  .video-section{
+    width:100%;
+    background:var(--red-deep);
+    padding:40px 20px 48px;
+    text-align:center;
+  }
+  .video-section .reel-eyebrow{
+    color:var(--gold-light);
+  }
+  .coach-video{
+    width:100%;
+    max-width:440px;
+    display:block;
+    margin:0 auto;
+    border:1px solid var(--gold);
   }
 
   /* ---------- ROUND TRACKER ---------- */
@@ -170,28 +201,28 @@
     font-family:'Big Shoulders Display',sans-serif;
     font-weight:800;
     font-size:15px;
-    color:var(--ink-soft);
-    background:var(--cream);
+    color:var(--text-soft);
+    background:var(--bg-elevated);
     transition:all 0.25s ease;
   }
   .round-node.active .round-bell{
-    border-color:var(--oxblood);
-    background:var(--oxblood);
-    color:var(--cream);
+    border-color:var(--red);
+    background:var(--red);
+    color:var(--text);
   }
   .round-node.done .round-bell{
     border-color:var(--gold);
     background:var(--gold);
-    color:var(--oxblood-dark);
+    color:var(--red-deep);
   }
   .round-label{
     font-size:10px;
     letter-spacing:0.1em;
     text-transform:uppercase;
-    color:var(--ink-soft);
+    color:var(--text-soft);
     text-align:center;
   }
-  .round-node.active .round-label{color:var(--oxblood); font-weight:700;}
+  .round-node.active .round-label{color:var(--gold-light); font-weight:700;}
   .round-connector{
     flex:0.6;
     height:2px;
@@ -208,12 +239,12 @@
   }
   .step-title{
     font-size:26px;
-    color:var(--oxblood);
+    color:var(--gold-light);
     margin:0 0 4px;
   }
   .step-desc{
     font-size:13px;
-    color:var(--ink-soft);
+    color:var(--text-soft);
     margin:0 0 26px;
     line-height:1.5;
   }
@@ -224,15 +255,15 @@
     font-weight:700;
     letter-spacing:0.08em;
     text-transform:uppercase;
-    color:var(--ink-soft);
+    color:var(--text-soft);
     margin-bottom:8px;
   }
   .field .hint{
     font-weight:400;
     text-transform:none;
     letter-spacing:0;
-    color:var(--ink-soft);
-    opacity:0.75;
+    color:var(--text-soft);
+    opacity:0.8;
     font-size:11px;
     display:block;
     margin-top:4px;
@@ -241,48 +272,50 @@
     width:100%;
     font-family:'Inter',sans-serif;
     font-size:15px;
-    color:var(--ink);
-    background:#fff;
+    color:var(--text);
+    background:var(--bg-input);
     border:1px solid var(--line);
     border-radius:var(--radius);
     padding:12px 14px;
     outline:none;
     transition:border-color 0.15s ease;
   }
-  input:focus, textarea:focus{border-color:var(--oxblood);}
+  input::placeholder, textarea::placeholder{color:var(--text-soft); opacity:0.6;}
+  input:focus, textarea:focus{border-color:var(--gold);}
   textarea{resize:vertical; min-height:70px;}
 
   .option-grid{display:flex; flex-direction:column; gap:10px;}
   .option{
     border:1px solid var(--line);
-    background:#fff;
+    background:var(--bg-input);
     padding:13px 16px;
     cursor:pointer;
     display:flex;
     align-items:center;
     gap:12px;
     font-size:14px;
+    color:var(--text);
     transition:border-color 0.15s ease, background 0.15s ease;
   }
   .option:hover{border-color:var(--gold);}
   .option.selected{
-    border-color:var(--oxblood);
-    background:rgba(92,26,34,0.05);
+    border-color:var(--gold);
+    background:rgba(168,142,99,0.10);
   }
   .option .radio{
     width:16px;height:16px;
     border-radius:50%;
-    border:2px solid var(--ink-soft);
+    border:2px solid var(--text-soft);
     flex:none;
     position:relative;
   }
-  .option.selected .radio{border-color:var(--oxblood);}
+  .option.selected .radio{border-color:var(--gold-light);}
   .option.selected .radio::after{
     content:"";
     position:absolute;
     inset:2px;
     border-radius:50%;
-    background:var(--oxblood);
+    background:var(--gold-light);
   }
   .option-grid.grid2{flex-direction:row; flex-wrap:wrap;}
   .option-grid.grid2 .option{flex:1 1 calc(50% - 5px);}
@@ -300,31 +333,31 @@
     letter-spacing:0.03em;
     font-size:16px;
     text-transform:uppercase;
-    background:var(--oxblood);
-    color:var(--cream);
+    background:var(--red);
+    color:var(--text);
     border:none;
     padding:14px 28px;
     cursor:pointer;
     flex:1;
     transition:background 0.15s ease;
   }
-  .btn-primary:hover{background:var(--oxblood-bright);}
-  .btn-primary:disabled{background:var(--line); color:var(--ink-soft); cursor:not-allowed;}
+  .btn-primary:hover{background:var(--red-bright);}
+  .btn-primary:disabled{background:var(--bg-input); color:var(--text-soft); cursor:not-allowed;}
   .btn-secondary{
     font-family:'Inter',sans-serif;
     font-weight:600;
     font-size:13px;
     background:none;
     border:none;
-    color:var(--ink-soft);
+    color:var(--text-soft);
     cursor:pointer;
     padding:14px 6px;
   }
-  .btn-secondary:hover{color:var(--oxblood);}
+  .btn-secondary:hover{color:var(--gold-light);}
 
   .error-msg{
     font-size:12px;
-    color:var(--oxblood-bright);
+    color:var(--red-bright);
     margin:-12px 0 16px;
     display:none;
   }
@@ -332,7 +365,7 @@
   /* ---------- SUMMARY (Round 3) ---------- */
   .summary-list{
     border:1px solid var(--line);
-    background:#fff;
+    background:var(--bg-input);
     margin-bottom:24px;
   }
   .summary-row{
@@ -344,15 +377,15 @@
     font-size:13px;
   }
   .summary-row:last-child{border-bottom:none;}
-  .summary-row .k{color:var(--ink-soft); flex:0 0 42%;}
-  .summary-row .v{font-weight:600; text-align:right; flex:1;}
+  .summary-row .k{color:var(--text-soft); flex:0 0 42%;}
+  .summary-row .v{font-weight:600; text-align:right; flex:1; color:var(--text);}
 
   .price-strip{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    background:var(--oxblood);
-    color:var(--cream);
+    background:var(--red);
+    color:var(--text);
     padding:14px 18px;
     margin-bottom:22px;
   }
@@ -364,7 +397,7 @@
   .confirm-badge{
     width:64px;height:64px;
     border-radius:50%;
-    background:var(--oxblood);
+    background:var(--red);
     color:var(--gold-light);
     display:flex;align-items:center;justify-content:center;
     margin:0 auto 20px;
@@ -394,11 +427,11 @@
   .wa-btn:hover{filter:brightness(0.96);}
   .ig-link{
     font-size:13px;
-    color:var(--ink-soft);
+    color:var(--text-soft);
     text-decoration:none;
     border-bottom:1px solid var(--line);
   }
-  .ig-link:hover{color:var(--oxblood);}
+  .ig-link:hover{color:var(--gold-light);}
 
   @media(min-width:600px){
     .card{padding:44px 44px;}
@@ -503,8 +536,18 @@ function renderHero(){
       <button class="cta-btn" id="startBtn">Start My Application</button>
       <div class="hero-foot">Takes under 2 minutes</div>
     </div>
+    <div class="reel-section">
+      <div class="reel-eyebrow display">See Calros In Action</div>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dbsh-fCRkJJ/" data-instgrm-version="14" style="margin:0 auto; max-width:400px; width:100%;"></blockquote>
+    </div>
   `;
   wrap.querySelector('#startBtn').onclick = ()=>{ stage="round1"; render(); };
+  let tries = 0;
+  const tryProcess = ()=>{
+    if(window.instgrm && window.instgrm.Embeds){ window.instgrm.Embeds.process(); }
+    else if(tries < 10){ tries++; setTimeout(tryProcess, 300); }
+  };
+  setTimeout(tryProcess, 50);
   return wrap;
 }
 
