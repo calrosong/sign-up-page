@@ -418,7 +418,8 @@ const CONFIG = {
   trialPrice: "$50",
   spotsLeft: 4,
   spotsTotal: 10,
-  paynowNumber: "88905502"
+  paynowNumber: "88905502",
+  sheetWebAppUrl: ""            // <-- paste your Google Apps Script Web App URL here (see setup steps)
 };
 
 /* =========================================================
@@ -427,7 +428,7 @@ const CONFIG = {
 let stage = "hero"; // hero -> round1 -> round2 -> round3 -> confirm
 let answers = {
   name:"", phone:"", email:"", age:"",
-  experience:"", injuries:"", format:"",
+  experience:"", injuries:"", format:"", location:"", address:"",
   goal:"", activity:"", frequency:"", timing:"",
   payment:""
 };
@@ -442,6 +443,11 @@ const formatOptions = [
   "2-on-1 with a partner",
   "Kids session",
   "Small group"
+];
+const locationOptions = [
+  "Coach's gym (Central)",
+  "Client's house",
+  "Nearby park"
 ];
 const goalOptions = [
   "Lose weight & get lean",
@@ -572,6 +578,7 @@ function optionField(labelText, key, options, opts={}){
       grid.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
       o.classList.add('selected');
       updateNextButton();
+      if(opts.onSelect) opts.onSelect(opt);
     };
     grid.appendChild(o);
   });
@@ -601,6 +608,21 @@ function renderRound1(){
   card.appendChild(textField("Age", "age", {type:"number", placeholder:"e.g. 28"}));
   card.appendChild(optionField("Boxing experience", "experience", experienceOptions));
   card.appendChild(optionField("Preferred training format", "format", formatOptions, {twoCol:true}));
+  const locationField = optionField("Preferred location of training", "location", locationOptions, {
+    twoCol:true,
+    onSelect:(opt)=>{
+      addressWrap.style.display = (opt==="Coach's gym (Central)") ? "none" : "block";
+      if(opt==="Coach's gym (Central)"){ answers.address=""; addressWrap.querySelector('input').value=""; }
+      requiredKeysForStage = baseRequired.concat(opt==="Coach's gym (Central)" ? [] : ["address"]);
+      updateNextButton();
+    }
+  });
+  card.appendChild(locationField);
+
+  const addressWrap = textField("Address", "address", {placeholder:"Unit/street/postal code", hint:"So Calros knows exactly where to head to"});
+  addressWrap.style.display = (answers.location && answers.location!=="Coach's gym (Central)") ? "block" : "none";
+  card.appendChild(addressWrap);
+
   card.appendChild(textField("Any injuries or medical conditions?", "injuries", {textarea:true, placeholder:"e.g. none, or previous shoulder injury", hint:"Optional, but helps us train around it"}));
 
   const nav = document.createElement('div');
@@ -608,7 +630,8 @@ function renderRound1(){
   nav.innerHTML = `<button class="btn-secondary" id="backBtn">&larr; Back</button><button class="btn-primary" id="nextBtn">Continue &rarr;</button>`;
   card.appendChild(nav);
 
-  requiredKeysForStage = ["name","phone","age","experience","format"];
+  const baseRequired = ["name","phone","age","experience","format","location"];
+  requiredKeysForStage = baseRequired.concat((answers.location && answers.location!=="Coach's gym (Central)") ? ["address"] : []);
   setTimeout(()=>{
     document.getElementById('backBtn').onclick=()=>{stage="hero"; render();};
     document.getElementById('nextBtn').onclick=()=>{ if(requiredKeysForStage.every(k=>answers[k]&&answers[k].trim())){stage="round2"; render();} };
@@ -644,6 +667,17 @@ function renderRound2(){
   return card;
 }
 
+/* ---------- SHEET LOGGING ---------- */
+function logToSheet(){
+  if(!CONFIG.sheetWebAppUrl) return;
+  fetch(CONFIG.sheetWebAppUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {"Content-Type":"text/plain"},
+    body: JSON.stringify(answers)
+  }).catch(()=>{ /* fail silently, WhatsApp is still the fallback */ });
+}
+
 /* ---------- ROUND 3: Lock It In (summary + payment) ---------- */
 function renderRound3(){
   const card = document.createElement('div');
@@ -665,10 +699,14 @@ function renderRound3(){
     ["Phone", answers.phone],
     ["Experience", answers.experience],
     ["Format", answers.format],
+    ["Location", answers.location],
+  ];
+  if(answers.address){ rows.push(["Address", answers.address]); }
+  rows.push(
     ["Goal", answers.goal],
     ["Frequency", answers.frequency],
     ["Best time", answers.timing]
-  ];
+  );
   rows.forEach(([k,v])=>{
     const r = document.createElement('div');
     r.className="summary-row";
@@ -687,7 +725,7 @@ function renderRound3(){
   requiredKeysForStage = ["payment"];
   setTimeout(()=>{
     document.getElementById('backBtn').onclick=()=>{stage="round2"; render();};
-    document.getElementById('nextBtn').onclick=()=>{ if(answers.payment){stage="confirm"; render();} };
+    document.getElementById('nextBtn').onclick=()=>{ if(answers.payment){ logToSheet(); stage="confirm"; render(); } };
     updateNextButton();
   });
   return card;
@@ -703,13 +741,17 @@ function buildWhatsAppMessage(){
     `Age: ${answers.age}`,
     `Experience: ${answers.experience}`,
     `Format: ${answers.format}`,
+    `Preferred location: ${answers.location}`,
+  ];
+  if(answers.address){ lines.push(`Address: ${answers.address}`); }
+  lines.push(
     `Injuries/conditions: ${answers.injuries || "None mentioned"}`,
     `Goal: ${answers.goal}`,
     `Activity level: ${answers.activity}`,
     `Frequency: ${answers.frequency}`,
     `Best time: ${answers.timing}`,
     `Payment method: ${answers.payment}`
-  ];
+  );
   return encodeURIComponent(lines.join("\n"));
 }
 
